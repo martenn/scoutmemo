@@ -22,14 +22,22 @@ Node 24 (`.nvmrc`), pnpm 9.
 
 ## Deploy
 
-Obraz budowany i wypychany do `ghcr.io/martenn/scoutmemo` przez workflow **Deploy** (ręczny start: Actions → Deploy), potem `docker compose pull && up -d` na serwerze przez SSH.
+Obraz buduje workflow **Build image** (ręczny start: Actions → Build image) i wypycha go do `ghcr.io/martenn/scoutmemo` (`latest` oraz `sha-<commit>`). Uruchomienie na serwerze jest ręczne.
 
 Serwer: ten sam host Mikrus co gsd (`network_mode: host`, port **8083**). Mikrus terminuje TLS i mapuje subdomenę na lokalny port 8083.
 
 Jednorazowo:
 
-1. Na serwerze: `git clone git@github.com:martenn/scoutmemo.git /opt/scoutmemo` (potrzebny tylko `docker-compose.yml`; po jego zmianie zrób `git pull` ręcznie), otwórz port 8083 w UFW.
+1. Na serwerze: utwórz `/opt/scoutmemo/` i wklej tam zawartość `docker-compose.yml` z repo (to jedyny potrzebny plik), otwórz port 8083 w UFW.
 2. W panelu Mikrus: przypisz subdomenę do portu 8083.
-3. W GitHub (Settings → Environments → `production`, albo Secrets): `PRODUCTION_HOST`, `PRODUCTION_USER`, `PRODUCTION_SSH_KEY`, opcjonalnie `PRODUCTION_SSH_PORT`.
+3. Jeśli paczka w GHCR jest prywatna: `docker login ghcr.io` na serwerze (albo ustaw paczkę jako publiczną).
+
+Każdy deploy:
+
+```bash
+cd /opt/scoutmemo && docker compose pull && docker compose up -d
+```
+
+Po zmianie `docker-compose.yml` w repo wklej jego nową zawartość na serwer.
 
 Gotchas hosta (LXC, IPv6, porty < 1024): [mikrus-deployment-notes.md w repo gsd](https://github.com/martenn/gsd/blob/main/.ai/mikrus-deployment-notes.md).
