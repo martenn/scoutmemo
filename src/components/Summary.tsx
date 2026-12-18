@@ -1,7 +1,6 @@
 import { getWinners, rankPlayers } from '../game/game';
 import type { GameState } from '../game/game';
-
-const BUTTON_CLASS = 'min-h-11 rounded-md border-2 border-emerald-700 px-3 font-bold';
+import { BUTTON_CLASS } from './styles';
 
 type SummaryProps = {
   game: GameState;
