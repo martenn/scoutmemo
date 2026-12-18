@@ -23,16 +23,21 @@ export type CreateGameOptions = {
   random?: () => number;
 };
 
-export function createGame({ pairs, players, random = Math.random }: CreateGameOptions): GameState {
-  const cards: Card[] = Array.from({ length: pairs * 2 }, (_, i) => ({
-    id: i,
-    pairId: i % pairs,
-  }));
-  // Fisher-Yates
-  for (let i = cards.length - 1; i > 0; i--) {
+/** Returns a shuffled copy (Fisher-Yates). */
+export function shuffle<T>(items: readonly T[], random: () => number = Math.random): T[] {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
-    [cards[i], cards[j]] = [cards[j], cards[i]];
+    [result[i], result[j]] = [result[j], result[i]];
   }
+  return result;
+}
+
+export function createGame({ pairs, players, random = Math.random }: CreateGameOptions): GameState {
+  const cards = shuffle(
+    Array.from({ length: pairs * 2 }, (_, i) => ({ id: i, pairId: i % pairs })),
+    random,
+  );
   return {
     cards,
     matched: [],

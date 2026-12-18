@@ -7,6 +7,7 @@ import {
   LEVEL_PAIRS,
 } from '../game/game';
 import type { Level } from '../game/game';
+import { CAMP_DECK, pickIcons } from '../game/decks';
 import Scoreboard from './Scoreboard';
 import { PLAYER_TINTS } from './playerColors';
 import { BUTTON_CLASS } from './styles';
@@ -30,6 +31,8 @@ type BoardProps = {
 
 export default function Board({ level, players, onRestart, onChangeSettings }: BoardProps) {
   const [game, setGame] = useState(() => createGame({ pairs: LEVEL_PAIRS[level], players }));
+  // Picked once per game; pairId indexes into it.
+  const [icons] = useState(() => pickIcons(CAMP_DECK, LEVEL_PAIRS[level]));
   const mismatchPending = isMismatchPending(game);
 
   useEffect(() => {
@@ -57,14 +60,15 @@ export default function Board({ level, players, onRestart, onChangeSettings }: B
         {game.cards.map((card, index) => {
           const matched = game.matched.includes(index);
           const faceUp = matched || game.revealed.includes(index);
+          const { icon: Icon, name } = icons[card.pairId];
           const faceColor = matched ? 'bg-green-200 text-green-900' : 'bg-amber-100 text-amber-900';
           return (
             <button
               key={card.id}
               type="button"
               onClick={() => setGame((state) => flipCard(state, index))}
-              aria-label={faceUp ? `Karta ${card.pairId + 1}` : 'Zakryta karta'}
-              className="aspect-square perspective-midrange rounded-md text-xl font-bold sm:text-3xl"
+              aria-label={faceUp ? name : 'Zakryta karta'}
+              className="aspect-square perspective-midrange rounded-md"
             >
               <span
                 className={`relative block size-full transition-transform duration-300 ease-in-out transform-3d motion-reduce:transition-none ${faceUp ? 'rotate-y-180' : ''}`}
@@ -73,7 +77,7 @@ export default function Board({ level, players, onRestart, onChangeSettings }: B
                 <span
                   className={`absolute inset-0 flex rotate-y-180 items-center justify-center rounded-md backface-hidden ${faceColor}`}
                 >
-                  {faceUp ? card.pairId + 1 : null}
+                  {faceUp ? <Icon className="size-3/5" aria-hidden /> : null}
                 </span>
               </span>
             </button>
