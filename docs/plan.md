@@ -18,8 +18,8 @@ Status aktualizujemy po każdym zmergowanym kroku: `[x]` gotowe, `[ ]` do zrobie
 - [x] **Szkielet** — build, pusta strona, CI, obraz Docker, workflow budowania obrazu.
 - [x] **Sesja wymagań** — [prd.md](prd.md) z zakresem MVP.
 - [x] **Pierwszy deploy** — pusta strona działa na serwerze.
-- [x] **Mechanika gry** — karty z numerkami zamiast ikon; potwierdza zasady, tury i punkty. Kroki poniżej.
-- [ ] **Talie i wygląd** — tematy talii, ikony SVG, paleta, animacja.
+- [x] **Mechanika gry** — karty z numerkami; potwierdza zasady, tury i punkty. Kroki poniżej.
+- [~] **Talie i wygląd** — talie z ikonami (lucide), neutralny wygląd. Kroki poniżej.
 - [ ] **Dopracowanie** — telefon/desktop, drobne poprawki po testach na zbiórce.
 
 ## Etap 4: kroki (każdy to osobny, mergowalny PR)
@@ -32,6 +32,13 @@ Status aktualizujemy po każdym zmergowanym kroku: `[x]` gotowe, `[ ]` do zrobie
 - [x] 5. **Animacja odwracania** — CSS flip. Wchodzi po potwierdzeniu mechaniki, bo nie zmienia zasad.
 
 Kryterium wyjścia: pełna rozgrywka na telefonie i desktopie, solo i 2–4 graczy, na kartach z numerkami.
+
+## Etap 5: kroki (każdy to osobny, mergowalny PR)
+
+- [x] 1. Ikony zamiast numerków: talia „Obóz i biwak”
+- [ ] 2. Wybór talii na ekranie startowym i w ustawieniach + talia „Przyroda i zwierzęta”
+- [ ] 3. Neutralny, minimalistyczny wygląd (paleta, karty, ekran startowy, tablica wyników)
+- [ ] 4. Talie „Węzły i techniki harcerskie” i „Symbole harcerskie” (wymaga decyzji o źródle ikon i o znakach ZHP)
 
 ## Do ustalenia (właściciel)
 
