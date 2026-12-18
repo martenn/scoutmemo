@@ -53,5 +53,5 @@ jobs:
             docker compose pull
             docker compose up -d --force-recreate
             sleep 5
-            curl -fsS http://127.0.0.1:8082/ > /dev/null
+            curl -fsS http://127.0.0.1:8083/ > /dev/null
             docker image prune -af --filter "until=24h"

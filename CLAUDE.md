@@ -17,4 +17,4 @@ Wymagania: `docs/requirements.md`, plan: `docs/plan.md`.
 
 ## Deploy
 
-Zobacz README. Port 8082, `network_mode: host` (ograniczenia Mikrus LXC). Dokumentację zmieniaj razem z kodem.
+Zobacz README. Port 8083, `network_mode: host` (ograniczenia Mikrus LXC). Dokumentację zmieniaj razem z kodem.

@@ -24,12 +24,12 @@ Node 24 (`.nvmrc`), pnpm 9.
 
 Obraz budowany i wypychany do `ghcr.io/martenn/scoutmemo` przez workflow **Deploy** (ręczny start: Actions → Deploy), potem `docker compose pull && up -d` na serwerze przez SSH.
 
-Serwer: ten sam host Mikrus co gsd (`network_mode: host`, port **8082**). Mikrus terminuje TLS i mapuje subdomenę na lokalny port 8082.
+Serwer: ten sam host Mikrus co gsd (`network_mode: host`, port **8083**). Mikrus terminuje TLS i mapuje subdomenę na lokalny port 8083.
 
 Jednorazowo:
 
-1. Na serwerze: `git clone git@github.com:martenn/scoutmemo.git /opt/scoutmemo` (potrzebny tylko `docker-compose.yml`; po jego zmianie zrób `git pull` ręcznie), otwórz port 8082 w UFW.
-2. W panelu Mikrus: przypisz subdomenę do portu 8082.
+1. Na serwerze: `git clone git@github.com:martenn/scoutmemo.git /opt/scoutmemo` (potrzebny tylko `docker-compose.yml`; po jego zmianie zrób `git pull` ręcznie), otwórz port 8083 w UFW.
+2. W panelu Mikrus: przypisz subdomenę do portu 8083.
 3. W GitHub (Settings → Environments → `production`, albo Secrets): `PRODUCTION_HOST`, `PRODUCTION_USER`, `PRODUCTION_SSH_KEY`, opcjonalnie `PRODUCTION_SSH_PORT`.
 
 Gotchas hosta (LXC, IPv6, porty < 1024): [mikrus-deployment-notes.md w repo gsd](https://github.com/martenn/gsd/blob/main/.ai/mikrus-deployment-notes.md).
