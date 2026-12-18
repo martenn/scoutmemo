@@ -16,7 +16,7 @@ export default function Scoreboard({ game }: { game: GameState }) {
   return (
     <ul className="mx-auto flex max-w-3xl flex-wrap gap-2 px-2 pt-2">
       {game.scores.map((score, player) => {
-        const current = player === game.currentPlayer;
+        const current = !game.finished && player === game.currentPlayer;
         return (
           <li
             key={player}

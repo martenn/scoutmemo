@@ -27,17 +27,12 @@ export default function App() {
   }
 
   return (
-    <>
-      <div className="mx-auto max-w-3xl px-2 pt-2">
-        <button
-          type="button"
-          onClick={() => setPlaying(false)}
-          className="min-h-11 rounded-md border-2 border-emerald-700 px-3 font-bold"
-        >
-          Zmień ustawienia
-        </button>
-      </div>
-      <Board key={gameId} level={saved.level} players={saved.players} />
-    </>
+    <Board
+      key={gameId}
+      level={saved.level}
+      players={saved.players}
+      onRestart={() => setGameId((id) => id + 1)}
+      onChangeSettings={() => setPlaying(false)}
+    />
   );
 }

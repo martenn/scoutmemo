@@ -95,3 +95,14 @@ export function getWinners(state: GameState): number[] {
   const best = Math.max(...state.scores);
   return state.scores.flatMap((s, p) => (s === best ? [p] : []));
 }
+
+/** Players ordered by score, best first. Tied players share a rank. */
+export function rankPlayers(state: GameState): { player: number; score: number; rank: number }[] {
+  const sorted = state.scores
+    .map((score, player) => ({ player, score }))
+    .sort((a, b) => b.score - a.score);
+  return sorted.map((entry) => ({
+    ...entry,
+    rank: sorted.findIndex((other) => other.score === entry.score) + 1,
+  }));
+}
