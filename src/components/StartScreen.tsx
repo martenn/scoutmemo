@@ -31,8 +31,6 @@ export default function StartScreen({
         onStart({ level, players });
       }}
     >
-      <h1 className="text-3xl font-bold">Scoutmemo</h1>
-
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-2 text-xl font-bold">Poziom</legend>
         {LEVELS.map((option) => (
