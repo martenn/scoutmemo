@@ -28,7 +28,7 @@ Status aktualizujemy po każdym zmergowanym kroku: `[x]` gotowe, `[ ]` do zrobie
 - [x] 2. **Plansza** — komponent React z siatką kart (numerki), responsywna 12/24/48, kliknięcie/dotyk odkrywa kartę, para zostaje, pudło odwraca się po chwili. Bez animacji, jeden gracz.
 - [x] 3. **Tury i punkty w UI** — aktywny gracz, punkty, kolejny ruch po trafieniu, zmiana tury po pudle.
 - [x] 4a. **Ekran startowy i zapis ustawień** — wybór poziomu i liczby graczy, zapis w `localStorage`, „Zmień ustawienia”.
-- [ ] 4b. **Koniec gry: podsumowanie i „Zagraj ponownie”** — ekran podsumowania (ruchy w solo, ranking w grze wieloosobowej), „Zagraj ponownie” z tymi samymi ustawieniami.
+- [x] 4b. **Koniec gry: podsumowanie i „Zagraj ponownie”** — ekran podsumowania (ruchy w solo, ranking w grze wieloosobowej), „Zagraj ponownie” z tymi samymi ustawieniami.
 - [ ] 5. **Animacja odwracania** — CSS flip. Wchodzi po potwierdzeniu mechaniki, bo nie zmienia zasad.
 
 Kryterium wyjścia: pełna rozgrywka na telefonie i desktopie, solo i 2–4 graczy, na kartach z numerkami.

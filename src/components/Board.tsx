@@ -8,8 +8,10 @@ import {
 } from '../game/game';
 import type { Level } from '../game/game';
 import Scoreboard from './Scoreboard';
+import Summary from './Summary';
 
 const MISMATCH_DELAY_MS = 800;
+const BUTTON_CLASS = 'min-h-11 rounded-md border-2 border-emerald-700 px-3 font-bold';
 
 // Full class names, so Tailwind can see them. Portrait phones get the rotated grid.
 const GRID_CLASSES: Record<Level, string> = {
@@ -18,7 +20,14 @@ const GRID_CLASSES: Record<Level, string> = {
   hard: 'grid-cols-8 portrait:grid-cols-6',
 };
 
-export default function Board({ level, players }: { level: Level; players: number }) {
+type BoardProps = {
+  level: Level;
+  players: number;
+  onRestart: () => void;
+  onChangeSettings: () => void;
+};
+
+export default function Board({ level, players, onRestart, onChangeSettings }: BoardProps) {
   const [game, setGame] = useState(() => createGame({ pairs: LEVEL_PAIRS[level], players }));
   const mismatchPending = isMismatchPending(game);
 
@@ -30,6 +39,15 @@ export default function Board({ level, players }: { level: Level; players: numbe
 
   return (
     <>
+      {game.finished ? (
+        <Summary game={game} onRestart={onRestart} onChangeSettings={onChangeSettings} />
+      ) : (
+        <div className="mx-auto max-w-3xl px-2 pt-2">
+          <button type="button" onClick={onChangeSettings} className={BUTTON_CLASS}>
+            Zmień ustawienia
+          </button>
+        </div>
+      )}
       <Scoreboard game={game} />
       <div className={`mx-auto grid w-full max-w-3xl gap-1 p-2 sm:gap-2 ${GRID_CLASSES[level]}`}>
         {game.cards.map((card, index) => {

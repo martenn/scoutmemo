@@ -4,6 +4,7 @@ import {
   createGame,
   flipCard,
   getWinners,
+  rankPlayers,
   resolveMismatch,
   type GameState,
 } from './game';
@@ -178,5 +179,17 @@ describe('game end', () => {
     const done = playAll(newGame(4, 2), (n) => (n < 2 ? 0 : 1));
     expect(done.scores).toEqual([2, 2]);
     expect(getWinners(done)).toEqual([0, 1]);
+  });
+});
+
+describe('rankPlayers', () => {
+  it('orders by score and gives tied players the same rank', () => {
+    const state = { ...newGame(4, 4), scores: [1, 3, 1, 0] };
+    expect(rankPlayers(state)).toEqual([
+      { player: 1, score: 3, rank: 1 },
+      { player: 0, score: 1, rank: 2 },
+      { player: 2, score: 1, rank: 2 },
+      { player: 3, score: 0, rank: 4 },
+    ]);
   });
 });
