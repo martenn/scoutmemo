@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Scoutmemo - przeglądarkowa gra memo o harcerstwie",
   "engines": {
-    "node": ">=20"
+    "node": ">=24.16"
   },
   "packageManager": "pnpm@9.15.0",
   "scripts": {
@@ -19,32 +19,27 @@
     "validate": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm build"
   },
   "dependencies": {
-    "@astrojs/react": "^4.4.0",
-    "@tailwindcss/vite": "^4.1.15",
-    "@types/react": "^19.2.2",
-    "@types/react-dom": "^19.2.2",
-    "astro": "^5.14.7",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "tailwindcss": "^4.1.15"
+    "@astrojs/react": "^7.1.10",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.5.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.5",
-    "@eslint/js": "^9.38.0",
-    "eslint": "^9.38.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-astro": "^1.5.0",
+    "@astrojs/check": "^0.9.12",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "globals": "^16.4.0",
-    "prettier": "^3.6.2",
-    "prettier-plugin-astro": "^0.14.1",
-    "typescript": "^5.9.0",
-    "typescript-eslint": "^8.46.2"
-  },
-  "pnpm": {
-    "overrides": {
-      "@astrojs/language-server": "2.16.0"
-    }
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
   }
 }

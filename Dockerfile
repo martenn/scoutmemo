@@ -1,8 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:20-alpine AS build
-# git: pnpm-lock pins one transitive dependency (@emmetio/css-parser) by git URL.
-RUN apk add --no-cache git
+FROM node:24-alpine AS build
 RUN corepack enable && corepack prepare pnpm@9.15.0 --activate
 WORKDIR /app
 COPY package.json pnpm-lock.yaml .npmrc ./

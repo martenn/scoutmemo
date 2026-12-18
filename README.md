@@ -18,7 +18,7 @@ pnpm validate     # lint + typecheck + format:check + build (to samo robi CI)
 pnpm format       # prettier --write
 ```
 
-Node 20 (`.nvmrc`), pnpm 9.
+Node 24 (`.nvmrc`), pnpm 9.
 
 ## Deploy
 
