@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import Board from '../components/Board';
+import App from '../components/App';
 ---
 
 <!doctype html>
@@ -12,8 +12,7 @@ import Board from '../components/Board';
   </head>
   <body>
     <main>
-      <!-- Level and players are hardcoded until the start screen exists. -->
-      <Board level="easy" players={2} client:load />
+      <App client:load />
     </main>
   </body>
 </html>
