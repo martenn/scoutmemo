@@ -26,7 +26,7 @@ Status aktualizujemy po każdym zmergowanym kroku: `[x]` gotowe, `[ ]` do zrobie
 
 - [x] 1. **Logika gry** — czysty moduł TypeScript bez UI: tasowanie talii dla poziomu (12/24/48 kart), odkrywanie kart, dopasowanie pary, tury i punkty 1–4 graczy, koniec gry. Dodajemy test runner (Vitest) tylko do tej logiki, bo to jedyne miejsce z regułami wartymi testów.
 - [x] 2. **Plansza** — komponent React z siatką kart (numerki), responsywna 12/24/48, kliknięcie/dotyk odkrywa kartę, para zostaje, pudło odwraca się po chwili. Bez animacji, jeden gracz.
-- [ ] 3. **Tury i punkty w UI** — aktywny gracz, punkty, kolejny ruch po trafieniu, zmiana tury po pudle.
+- [x] 3. **Tury i punkty w UI** — aktywny gracz, punkty, kolejny ruch po trafieniu, zmiana tury po pudle.
 - [ ] 4. **Ekran startowy i koniec gry** — wybór poziomu i liczby graczy, zapis ustawień w `localStorage`, podsumowanie, „Zagraj ponownie” i „Zmień ustawienia”.
 - [ ] 5. **Animacja odwracania** — CSS flip. Wchodzi po potwierdzeniu mechaniki, bo nie zmienia zasad.
 

@@ -7,6 +7,7 @@ import {
   LEVEL_PAIRS,
 } from '../game/game';
 import type { Level } from '../game/game';
+import Scoreboard from './Scoreboard';
 
 const MISMATCH_DELAY_MS = 800;
 
@@ -17,8 +18,8 @@ const GRID_CLASSES: Record<Level, string> = {
   hard: 'grid-cols-8 portrait:grid-cols-6',
 };
 
-export default function Board({ level }: { level: Level }) {
-  const [game, setGame] = useState(() => createGame({ pairs: LEVEL_PAIRS[level], players: 1 }));
+export default function Board({ level, players }: { level: Level; players: number }) {
+  const [game, setGame] = useState(() => createGame({ pairs: LEVEL_PAIRS[level], players }));
   const mismatchPending = isMismatchPending(game);
 
   useEffect(() => {
@@ -28,27 +29,30 @@ export default function Board({ level }: { level: Level }) {
   }, [mismatchPending]);
 
   return (
-    <div className={`mx-auto grid w-full max-w-3xl gap-1 p-2 sm:gap-2 ${GRID_CLASSES[level]}`}>
-      {game.cards.map((card, index) => {
-        const matched = game.matched.includes(index);
-        const faceUp = matched || game.revealed.includes(index);
-        const color = matched
-          ? 'bg-green-200 text-green-900'
-          : faceUp
-            ? 'bg-amber-100 text-amber-900'
-            : 'bg-emerald-700';
-        return (
-          <button
-            key={card.id}
-            type="button"
-            onClick={() => setGame((state) => flipCard(state, index))}
-            aria-label={faceUp ? `Karta ${card.pairId + 1}` : 'Zakryta karta'}
-            className={`aspect-square rounded-md text-xl font-bold sm:text-3xl ${color}`}
-          >
-            {faceUp ? card.pairId + 1 : null}
-          </button>
-        );
-      })}
-    </div>
+    <>
+      <Scoreboard game={game} />
+      <div className={`mx-auto grid w-full max-w-3xl gap-1 p-2 sm:gap-2 ${GRID_CLASSES[level]}`}>
+        {game.cards.map((card, index) => {
+          const matched = game.matched.includes(index);
+          const faceUp = matched || game.revealed.includes(index);
+          const color = matched
+            ? 'bg-green-200 text-green-900'
+            : faceUp
+              ? 'bg-amber-100 text-amber-900'
+              : 'bg-emerald-700';
+          return (
+            <button
+              key={card.id}
+              type="button"
+              onClick={() => setGame((state) => flipCard(state, index))}
+              aria-label={faceUp ? `Karta ${card.pairId + 1}` : 'Zakryta karta'}
+              className={`aspect-square rounded-md text-xl font-bold sm:text-3xl ${color}`}
+            >
+              {faceUp ? card.pairId + 1 : null}
+            </button>
+          );
+        })}
+      </div>
+    </>
   );
 }
