@@ -16,7 +16,8 @@
     "typecheck": "astro check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "validate": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm build"
+    "test": "vitest run",
+    "validate": "pnpm lint && pnpm typecheck && pnpm format:check && pnpm test && pnpm build"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",
@@ -40,6 +41,7 @@
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
   }
 }

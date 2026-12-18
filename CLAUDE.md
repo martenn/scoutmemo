@@ -17,7 +17,7 @@ Status prac śledzimy w `docs/plan.md` (checklisty etapów i kroków). Po skońc
 
 ## Walidacja (przed uznaniem zadania za skończone)
 
-`pnpm validate` — lint, typecheck, format:check, build. Musi przechodzić.
+`pnpm validate` — lint, typecheck, format:check, test, build. Musi przechodzić.
 
 ## Deploy
 

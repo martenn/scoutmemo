@@ -18,13 +18,13 @@ Status aktualizujemy po każdym zmergowanym kroku: `[x]` gotowe, `[ ]` do zrobie
 - [x] **Szkielet** — build, pusta strona, CI, obraz Docker, workflow budowania obrazu.
 - [x] **Sesja wymagań** — [prd.md](prd.md) z zakresem MVP.
 - [x] **Pierwszy deploy** — pusta strona działa na serwerze.
-- [ ] **Mechanika gry** — karty z numerkami zamiast ikon; potwierdza zasady, tury i punkty. Kroki poniżej.
+- [~] **Mechanika gry** — karty z numerkami zamiast ikon; potwierdza zasady, tury i punkty. Kroki poniżej.
 - [ ] **Talie i wygląd** — tematy talii, ikony SVG, paleta, animacja.
 - [ ] **Dopracowanie** — telefon/desktop, drobne poprawki po testach na zbiórce.
 
 ## Etap 4: kroki (każdy to osobny, mergowalny PR)
 
-- [ ] 1. **Logika gry** — czysty moduł TypeScript bez UI: tasowanie talii dla poziomu (12/24/48 kart), odkrywanie kart, dopasowanie pary, tury i punkty 1–4 graczy, koniec gry. Dodajemy test runner (Vitest) tylko do tej logiki, bo to jedyne miejsce z regułami wartymi testów.
+- [x] 1. **Logika gry** — czysty moduł TypeScript bez UI: tasowanie talii dla poziomu (12/24/48 kart), odkrywanie kart, dopasowanie pary, tury i punkty 1–4 graczy, koniec gry. Dodajemy test runner (Vitest) tylko do tej logiki, bo to jedyne miejsce z regułami wartymi testów.
 - [ ] 2. **Plansza** — komponent React z siatką kart (numerki), responsywna 12/24/48, kliknięcie/dotyk odkrywa kartę, para zostaje, pudło odwraca się po chwili. Bez animacji, jeden gracz.
 - [ ] 3. **Tury i punkty w UI** — aktywny gracz, punkty, kolejny ruch po trafieniu, zmiana tury po pudle.
 - [ ] 4. **Ekran startowy i koniec gry** — wybór poziomu i liczby graczy, zapis ustawień w `localStorage`, podsumowanie, „Zagraj ponownie” i „Zmień ustawienia”.
