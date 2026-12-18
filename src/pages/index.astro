@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Board from '../components/Board';
 ---
 
 <!doctype html>
@@ -10,6 +11,9 @@ import '../styles/global.css';
     <title>Scoutmemo</title>
   </head>
   <body>
-    <main></main>
+    <main>
+      <!-- Level is hardcoded until the start screen exists. -->
+      <Board level="easy" client:load />
+    </main>
   </body>
 </html>
