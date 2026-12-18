@@ -3,7 +3,7 @@
 Przeglądarkowa aplikacja typu memo (memorki) o tematyce ZHP, harcerstwa i skautingu.
 Bez logowania, publicznie dostępna, ulotna (brak backendu i trwałego zapisu danych).
 
-Status: szkielet projektu (pusta strona, build, deploy). Wymagania: [docs/requirements.md](docs/requirements.md). Plan: [docs/plan.md](docs/plan.md).
+Status: szkielet projektu (pusta strona, build, deploy). Wymagania: [docs/prd.md](docs/prd.md). Plan: [docs/plan.md](docs/plan.md).
 
 ## Stack
 

@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Scoutmemo: statyczna, przeglądarkowa gra memo o harcerstwie. Bez backendu, bez logowania, bez trwałego zapisu.
-Wymagania: `docs/requirements.md`, plan: `docs/plan.md`.
+Wymagania: `docs/prd.md`, plan: `docs/plan.md`.
 
 ## Zasady
 

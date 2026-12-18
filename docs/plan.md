@@ -14,7 +14,7 @@
 ## Etapy
 
 1. **Szkielet** — gotowe: build, pusta strona, CI, obraz Docker, workflow budowania obrazu.
-2. **Sesja wymagań** — przejść pytania z [requirements.md](requirements.md), spisać decyzje, wyciąć zakres MVP.
+2. **Sesja wymagań** — gotowe: [prd.md](prd.md) z zakresem MVP.
 3. **Pierwszy deploy** — gotowe: pusta strona działa na serwerze.
 4. **MVP** — zakres z etapu 2.
 5. **Treść i dopracowanie** — karty/grafiki, dostępność, mobile.
