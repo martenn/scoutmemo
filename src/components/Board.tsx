@@ -8,10 +8,11 @@ import {
 } from '../game/game';
 import type { Level } from '../game/game';
 import Scoreboard from './Scoreboard';
+import { PLAYER_TINTS } from './playerColors';
+import { BUTTON_CLASS } from './styles';
 import Summary from './Summary';
 
 const MISMATCH_DELAY_MS = 800;
-const BUTTON_CLASS = 'min-h-11 rounded-md border-2 border-emerald-700 px-3 font-bold';
 
 // Full class names, so Tailwind can see them. Portrait phones get the rotated grid.
 const GRID_CLASSES: Record<Level, string> = {
@@ -37,8 +38,11 @@ export default function Board({ level, players, onRestart, onChangeSettings }: B
     return () => clearTimeout(timer);
   }, [mismatchPending]);
 
+  // Solo and finished games stay neutral.
+  const tint = game.scores.length > 1 && !game.finished ? PLAYER_TINTS[game.currentPlayer] : '';
+
   return (
-    <>
+    <div className={`min-h-screen ${tint}`}>
       {game.finished ? (
         <Summary game={game} onRestart={onRestart} onChangeSettings={onChangeSettings} />
       ) : (
@@ -48,7 +52,7 @@ export default function Board({ level, players, onRestart, onChangeSettings }: B
           </button>
         </div>
       )}
-      <Scoreboard game={game} />
+      {!game.finished && <Scoreboard game={game} />}
       <div className={`mx-auto grid w-full max-w-3xl gap-1 p-2 sm:gap-2 ${GRID_CLASSES[level]}`}>
         {game.cards.map((card, index) => {
           const matched = game.matched.includes(index);
@@ -71,6 +75,6 @@ export default function Board({ level, players, onRestart, onChangeSettings }: B
           );
         })}
       </div>
-    </>
+    </div>
   );
 }

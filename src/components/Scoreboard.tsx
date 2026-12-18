@@ -1,12 +1,6 @@
 import type { GameState } from '../game/game';
 
-// Full class names, so Tailwind can see them. Color is only an extra cue; the name and score are text.
-const PLAYER_COLORS = [
-  'border-sky-600 bg-sky-100 text-sky-900',
-  'border-rose-600 bg-rose-100 text-rose-900',
-  'border-violet-600 bg-violet-100 text-violet-900',
-  'border-orange-600 bg-orange-100 text-orange-900',
-];
+import { PLAYER_COLORS } from './playerColors';
 
 export default function Scoreboard({ game }: { game: GameState }) {
   if (game.scores.length === 1) {
@@ -16,7 +10,7 @@ export default function Scoreboard({ game }: { game: GameState }) {
   return (
     <ul className="mx-auto flex max-w-3xl flex-wrap gap-2 px-2 pt-2">
       {game.scores.map((score, player) => {
-        const current = !game.finished && player === game.currentPlayer;
+        const current = player === game.currentPlayer;
         return (
           <li
             key={player}
