@@ -11,6 +11,10 @@ Wymagania: `docs/prd.md`, plan: `docs/plan.md`.
 - Komentarze tylko tam, gdzie wyjaśniają "dlaczego".
 - Treść UI po polsku (`lang="pl"`), identyfikatory w kodzie po angielsku.
 
+## Postęp
+
+Status prac śledzimy w `docs/plan.md` (checklisty etapów i kroków). Po skończeniu kroku zaznacz go tam w tym samym PR.
+
 ## Walidacja (przed uznaniem zadania za skończone)
 
 `pnpm validate` — lint, typecheck, format:check, build. Musi przechodzić.
