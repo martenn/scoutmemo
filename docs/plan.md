@@ -18,7 +18,7 @@ Status aktualizujemy po każdym zmergowanym kroku: `[x]` gotowe, `[ ]` do zrobie
 - [x] **Szkielet** — build, pusta strona, CI, obraz Docker, workflow budowania obrazu.
 - [x] **Sesja wymagań** — [prd.md](prd.md) z zakresem MVP.
 - [x] **Pierwszy deploy** — pusta strona działa na serwerze.
-- [~] **Mechanika gry** — karty z numerkami zamiast ikon; potwierdza zasady, tury i punkty. Kroki poniżej.
+- [x] **Mechanika gry** — karty z numerkami zamiast ikon; potwierdza zasady, tury i punkty. Kroki poniżej.
 - [ ] **Talie i wygląd** — tematy talii, ikony SVG, paleta, animacja.
 - [ ] **Dopracowanie** — telefon/desktop, drobne poprawki po testach na zbiórce.
 
@@ -29,7 +29,7 @@ Status aktualizujemy po każdym zmergowanym kroku: `[x]` gotowe, `[ ]` do zrobie
 - [x] 3. **Tury i punkty w UI** — aktywny gracz, punkty, kolejny ruch po trafieniu, zmiana tury po pudle.
 - [x] 4a. **Ekran startowy i zapis ustawień** — wybór poziomu i liczby graczy, zapis w `localStorage`, „Zmień ustawienia”.
 - [x] 4b. **Koniec gry: podsumowanie i „Zagraj ponownie”** — ekran podsumowania (ruchy w solo, ranking w grze wieloosobowej), „Zagraj ponownie” z tymi samymi ustawieniami.
-- [ ] 5. **Animacja odwracania** — CSS flip. Wchodzi po potwierdzeniu mechaniki, bo nie zmienia zasad.
+- [x] 5. **Animacja odwracania** — CSS flip. Wchodzi po potwierdzeniu mechaniki, bo nie zmienia zasad.
 
 Kryterium wyjścia: pełna rozgrywka na telefonie i desktopie, solo i 2–4 graczy, na kartach z numerkami.
 

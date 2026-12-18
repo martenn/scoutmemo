@@ -57,20 +57,25 @@ export default function Board({ level, players, onRestart, onChangeSettings }: B
         {game.cards.map((card, index) => {
           const matched = game.matched.includes(index);
           const faceUp = matched || game.revealed.includes(index);
-          const color = matched
-            ? 'bg-green-200 text-green-900'
-            : faceUp
-              ? 'bg-amber-100 text-amber-900'
-              : 'bg-emerald-700';
+          const faceColor = matched ? 'bg-green-200 text-green-900' : 'bg-amber-100 text-amber-900';
           return (
             <button
               key={card.id}
               type="button"
               onClick={() => setGame((state) => flipCard(state, index))}
               aria-label={faceUp ? `Karta ${card.pairId + 1}` : 'Zakryta karta'}
-              className={`aspect-square rounded-md text-xl font-bold sm:text-3xl ${color}`}
+              className="aspect-square perspective-midrange rounded-md text-xl font-bold sm:text-3xl"
             >
-              {faceUp ? card.pairId + 1 : null}
+              <span
+                className={`relative block size-full transition-transform duration-300 ease-in-out transform-3d motion-reduce:transition-none ${faceUp ? 'rotate-y-180' : ''}`}
+              >
+                <span className="absolute inset-0 rounded-md bg-emerald-700 backface-hidden" />
+                <span
+                  className={`absolute inset-0 flex rotate-y-180 items-center justify-center rounded-md backface-hidden ${faceColor}`}
+                >
+                  {faceUp ? card.pairId + 1 : null}
+                </span>
+              </span>
             </button>
           );
         })}
