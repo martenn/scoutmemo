@@ -15,10 +15,9 @@ export default function Scoreboard({ game }: { game: GameState }) {
           <li
             key={player}
             aria-current={current ? 'true' : undefined}
-            className={`rounded-md border-2 px-3 py-1 ${PLAYER_COLORS[player]} ${current ? 'font-bold ring-4 ring-offset-1' : 'opacity-60'}`}
+            className={`rounded-md border-2 px-3 py-1 ${PLAYER_COLORS[player]} ${current ? 'font-bold ring-4 ring-offset-2' : 'opacity-60'}`}
           >
             Gracz {player + 1}: {score}
-            {current ? ' (tura)' : ''}
           </li>
         );
       })}
