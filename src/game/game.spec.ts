@@ -4,6 +4,7 @@ import {
   createGame,
   flipCard,
   getWinners,
+  pairsLabel,
   rankPlayers,
   resolveMismatch,
   type GameState,
@@ -191,5 +192,21 @@ describe('rankPlayers', () => {
       { player: 2, score: 1, rank: 2 },
       { player: 3, score: 0, rank: 4 },
     ]);
+  });
+});
+
+describe('pairsLabel', () => {
+  it.each([
+    [0, 'par'],
+    [1, 'para'],
+    [2, 'pary'],
+    [4, 'pary'],
+    [5, 'par'],
+    [12, 'par'],
+    [14, 'par'],
+    [22, 'pary'],
+    [24, 'pary'],
+  ])('%i -> %s', (count, label) => {
+    expect(pairsLabel(count)).toBe(label);
   });
 });

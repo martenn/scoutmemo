@@ -46,15 +46,7 @@ export default function Board({ level, players, onRestart, onChangeSettings }: B
 
   return (
     <div className={`min-h-screen ${tint}`}>
-      {game.finished ? (
-        <Summary game={game} onRestart={onRestart} onChangeSettings={onChangeSettings} />
-      ) : (
-        <div className="mx-auto max-w-3xl px-2 pt-2">
-          <button type="button" onClick={onChangeSettings} className={BUTTON_CLASS}>
-            Zmień ustawienia
-          </button>
-        </div>
-      )}
+      {game.finished && <Summary game={game} />}
       {!game.finished && <Scoreboard game={game} />}
       <div className={`mx-auto grid w-full max-w-3xl gap-1 p-2 sm:gap-2 ${GRID_CLASSES[level]}`}>
         {game.cards.map((card, index) => {
@@ -83,6 +75,16 @@ export default function Board({ level, players, onRestart, onChangeSettings }: B
             </button>
           );
         })}
+      </div>
+      <div className="mx-auto mt-2 flex max-w-3xl gap-2 border-t border-emerald-700/30 px-2 pt-4 pb-4">
+        {game.finished && (
+          <button type="button" onClick={onRestart} className={BUTTON_CLASS}>
+            Zagraj ponownie
+          </button>
+        )}
+        <button type="button" onClick={onChangeSettings} className={BUTTON_CLASS}>
+          Zmień ustawienia
+        </button>
       </div>
     </div>
   );

@@ -111,3 +111,11 @@ export function rankPlayers(state: GameState): { player: number; score: number; 
     rank: sorted.findIndex((other) => other.score === entry.score) + 1,
   }));
 }
+
+/** "para" in the form Polish grammar requires for the count. */
+export function pairsLabel(count: number): string {
+  if (count === 1) return 'para';
+  const lastDigit = count % 10;
+  const lastTwo = count % 100;
+  return lastDigit >= 2 && lastDigit <= 4 && (lastTwo < 12 || lastTwo > 14) ? 'pary' : 'par';
+}
