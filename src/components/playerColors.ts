@@ -7,4 +7,4 @@ export const PLAYER_COLORS = [
   'border-orange-600 bg-white text-orange-900',
 ];
 
-export const PLAYER_TINTS = ['bg-sky-100', 'bg-rose-100', 'bg-violet-100', 'bg-orange-100'];
+export const PLAYER_TINTS = ['bg-sky-300', 'bg-rose-300', 'bg-violet-300', 'bg-orange-300'];
