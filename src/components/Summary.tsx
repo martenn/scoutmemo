@@ -1,14 +1,7 @@
-import { getWinners, rankPlayers } from '../game/game';
+import { getWinners, pairsLabel, rankPlayers } from '../game/game';
 import type { GameState } from '../game/game';
-import { BUTTON_CLASS } from './styles';
 
-type SummaryProps = {
-  game: GameState;
-  onRestart: () => void;
-  onChangeSettings: () => void;
-};
-
-export default function Summary({ game, onRestart, onChangeSettings }: SummaryProps) {
+export default function Summary({ game }: { game: GameState }) {
   const solo = game.scores.length === 1;
   const winners = getWinners(game).map((player) => `Gracz ${player + 1}`);
 
@@ -25,20 +18,12 @@ export default function Summary({ game, onRestart, onChangeSettings }: SummaryPr
           <ol>
             {rankPlayers(game).map(({ player, score, rank }) => (
               <li key={player}>
-                {rank}. Gracz {player + 1}: {score}
+                Miejsce {rank}. Gracz {player + 1}: {score} {pairsLabel(score)}
               </li>
             ))}
           </ol>
         </>
       )}
-      <div className="mt-2 flex gap-2">
-        <button type="button" onClick={onRestart} className={BUTTON_CLASS}>
-          Zagraj ponownie
-        </button>
-        <button type="button" onClick={onChangeSettings} className={BUTTON_CLASS}>
-          Zmień ustawienia
-        </button>
-      </div>
     </section>
   );
 }
