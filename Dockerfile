@@ -8,7 +8,7 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build
 
-# Unprivileged nginx: the Mikrus LXC host blocks binds below 1024 in containers.
+# Unprivileged nginx image: runs as a non-root user on a port above 1024.
 FROM nginxinc/nginx-unprivileged:alpine AS production
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/nginx.conf

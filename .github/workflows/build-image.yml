@@ -1,6 +1,6 @@
 name: Build image
 
-# Manual trigger. Deploying is done by hand on the server (see README).
+# Manual trigger. The image is deployed separately.
 on:
   workflow_dispatch:
 

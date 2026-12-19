@@ -1,6 +1,3 @@
-# Mikrus LXC blocks Docker bridge networking, hence network_mode: host.
-# Host ports on artur131.mikrus.xyz: gsd 8080 (+ internal frontend 8082), pesel 8081, scoutmemo 8083.
-# Mikrus panel maps the public subdomain to port 8083.
 services:
   web:
     image: ${GHCR_REPO:-ghcr.io/martenn/scoutmemo}:${IMAGE_TAG:-latest}
