@@ -20,24 +20,11 @@ pnpm format       # prettier --write
 
 Node 24 (`.nvmrc`), pnpm 9.
 
-## Deploy
-
-Obraz buduje workflow **Build image** (ręczny start: Actions → Build image) i wypycha go do `ghcr.io/martenn/scoutmemo` (`latest` oraz `sha-<commit>`). Uruchomienie na serwerze jest ręczne.
-
-Serwer: ten sam host Mikrus co gsd (`network_mode: host`, port **8083**). Mikrus terminuje TLS i mapuje subdomenę na lokalny port 8083.
-
-Jednorazowo:
-
-1. Na serwerze: utwórz `/opt/scoutmemo/` i wklej tam zawartość `docker-compose.yml` z repo (to jedyny potrzebny plik), otwórz port 8083 w UFW.
-2. W panelu Mikrus: przypisz subdomenę do portu 8083.
-3. Jeśli paczka w GHCR jest prywatna: `docker login ghcr.io` na serwerze (albo ustaw paczkę jako publiczną).
-
-Każdy deploy:
+## Uruchomienie z Dockera
 
 ```bash
-cd /opt/scoutmemo && docker compose pull && docker compose up -d
+docker build -t scoutmemo .
+docker run --rm -p 8083:8083 scoutmemo
 ```
 
-Po zmianie `docker-compose.yml` w repo wklej jego nową zawartość na serwer.
-
-Gotchas hosta (LXC, IPv6, porty < 1024): [mikrus-deployment-notes.md w repo gsd](https://github.com/martenn/gsd/blob/main/.ai/mikrus-deployment-notes.md).
+Aplikacja działa wtedy pod `http://localhost:8083`. Obraz (statyczna strona serwowana przez nginx) publikuje ręczny workflow **Build image** do GitHub Container Registry.

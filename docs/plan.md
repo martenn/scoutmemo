@@ -2,14 +2,14 @@
 
 ## Decyzje
 
-| Obszar  | Decyzja                                                                         |
-| ------- | ------------------------------------------------------------------------------- |
-| Front   | Astro 5 + React 19 + Tailwind 4, TypeScript strict (jak gsd)                    |
-| Backend | Brak. Aplikacja statyczna, stan tylko w pamięci przeglądarki                    |
-| Repo    | Jeden pakiet, bez monorepo (nie ma współdzielonych paczek)                      |
-| CI      | GitHub Actions: lint, typecheck, format, build                                  |
-| Deploy  | Docker (nginx-unprivileged) → GHCR → ręczny `compose pull` na Mikrus, port 8083 |
-| Dane    | Brak kont, brak trwałego zapisu. Ewentualnie treść kart jako pliki w repo       |
+| Obszar  | Decyzja                                                                   |
+| ------- | ------------------------------------------------------------------------- |
+| Front   | Astro 5 + React 19 + Tailwind 4, TypeScript strict                        |
+| Backend | Brak. Aplikacja statyczna, stan tylko w pamięci przeglądarki              |
+| Repo    | Jeden pakiet, bez monorepo (nie ma współdzielonych paczek)                |
+| CI      | GitHub Actions: lint, typecheck, format, build                            |
+| Deploy  | Docker (nginx-unprivileged) → GHCR, wdrożenie ręczne                      |
+| Dane    | Brak kont, brak trwałego zapisu. Ewentualnie treść kart jako pliki w repo |
 
 ## Etapy
 
